@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Information Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>COUNTRY INFO</h1>
+    </header>
+
+    <main>
+        <form method="POST">
+            <input type="text" name="country" placeholder="Enter country name..." aria-label="Country Name" required>
+            <button type="submit">Search</button>
+        </form>
+        
+        {% if error %}
+           <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if country_data %}
+           <article class="card">
+                <img src="{{ country_data.flag }}" alt="Flag of {{ country_data.name }}" style="width: 200px; height: auto;">
+                <h2>{{ country_data.name }}</h2>
+                <div class="details">
+                    <p><strong>Capital:</strong> {{ country_data.capital }}</p>
+                    <p><strong>Population:</strong> {{ country_data.population}}</p>
+                    <p><strong>Region:</strong> {{ country_data.region }}</p>
+                </div>
+           </article>
+        {% endif %}
+    </main>
+</body>
+</html>
+
+
+
+
